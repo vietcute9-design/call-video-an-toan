@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Gọi video riêng tư 1-1 ngay trên trình duyệt.">
+  <title>CALL VIDEO AN TOÀN</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">CV</div>
+      <div><div class="brand">CALL VIDEO <span>AN TOÀN</span></div><div class="tagline">KẾT NỐI RIÊNG TƯ · 1–1</div></div>
+      <div class="secure"><i></i> KẾT NỐI BẢO MẬT</div>
+    </header>
+
+    <section id="home" class="hero panel">
+      <div class="eyebrow">PRIVATE VIDEO ROOM</div>
+      <h1>Một đường link.<br><em>Một cuộc trò chuyện riêng.</em></h1>
+      <p class="intro">Tạo phòng gọi video và gửi đường link cho một người. Không cần tài khoản hay cài ứng dụng.</p>
+      <button id="createBtn" class="primary">＋ &nbsp; TẠO CUỘC GỌI</button>
+      <div id="shareArea" class="share-area hidden">
+        <label for="inviteLink">ĐƯỜNG LINK MỜI</label>
+        <div class="copy-row"><input id="inviteLink" readonly><button id="copyBtn" class="secondary">SAO CHÉP</button></div>
+        <p class="hint">Gửi link này cho đúng một người. Ai có link đều có thể thử tham gia khi phòng còn trống.</p>
+        <button id="enterBtn" class="text-btn">Vào phòng gọi →</button>
+      </div>
+      <div class="features">
+        <div><b>01</b><span>Chỉ 2 người</span></div>
+        <div><b>02</b><span>Không tài khoản</span></div>
+        <div><b>03</b><span>Trên trình duyệt</span></div>
+      </div>
+    </section>
+
+    <section id="call" class="call-layout hidden">
+      <div class="call-heading"><div><div class="eyebrow">PRIVATE ROOM</div><h2>Cuộc gọi của bạn</h2></div><div id="callStatus" class="status">Đang chuẩn bị…</div></div>
+      <div class="videos">
+        <div class="video-card remote-card"><video id="remoteVideo" autoplay playsinline></video><div id="remotePlaceholder" class="placeholder"><div class="avatar">?</div><span>Đang chờ người kia tham gia…</span></div><div class="video-label">NGƯỜI THAM GIA</div></div>
+        <div class="video-card local-card"><video id="localVideo" autoplay muted playsinline></video><div id="localPlaceholder" class="placeholder"><div class="avatar">YOU</div><span>Camera của bạn</span></div><div class="video-label">BẠN</div></div>
+      </div>
+      <div class="controls">
+        <button id="micBtn" class="control"><span>🎙</span><small>Tắt mic</small></button>
+        <button id="cameraBtn" class="control"><span>▣</span><small>Tắt camera</small></button>
+        <button id="hangupBtn" class="hangup"><span>☎</span><small>Kết thúc</small></button>
+      </div>
+      <p class="call-note">Âm thanh và hình ảnh được truyền qua kết nối WebRTC. Hãy chỉ chia sẻ link với người bạn tin tưởng.</p>
+    </section>
+    <footer>CALL VIDEO AN TOÀN <span>·</span> Hoạt động trên Safari, Chrome và các trình duyệt hiện đại</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
